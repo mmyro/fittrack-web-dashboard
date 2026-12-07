@@ -540,7 +540,7 @@ A public deployment (MongoDB Atlas free tier for the database and a free web hos
 
 ## 13. Final Documentation
 
-- **Documentation (Google Docs):** _link to be added_
+- **Documentation (Google Docs):** https://docs.google.com/document/d/1czB4ylENoGdRPsMRZZPHJTcfAfjXxz6MIvln5vWb2u0/edit?usp=sharing
 - **Image credits and licences:** [`docs/image-credits.md`](docs/image-credits.md)
 - **API collection:** [`docs/thunder-client/`](docs/thunder-client/)
 - **Screenshots:** [`docs/screenshots/`](docs/screenshots/)
