@@ -353,7 +353,7 @@ The project is managed with GitHub Projects (Kanban board) and GitHub Issues, or
 |---|---|
 | **Milestone 1: Lecture 1, Project Initialization & Concept** | Concept and requirements, architecture, data model and API scope, repository, board and milestones, monorepo structure, backend and frontend scaffolding, environment variables, README draft |
 | **Milestone 2: Lecture 2, Backend** | MongoDB connection, User and Workout models, register and login with JWT, authentication middleware, workout CRUD, search, filter and pagination, statistics, validation and global error handler, API tests, Thunder Client collection |
-| **Milestone 3: Lecture 3, Frontend, Integration & Deployment** | Theme and API client, authentication context and protected routes, login and register pages, activity images, workout cards, list, filter, forms and delete confirmation, dashboard, responsive layout, frontend tests, Docker, final documentation |
+| **Milestone 3: Lecture 3, Frontend, Integration & Deployment** | Theme and API client, authentication context and protected routes, login and register pages, activity images, workout cards, list, filter, forms and delete confirmation, dashboard, responsive layout, frontend tests, Docker Compose, final documentation |
 
 **Workflow**
 
