@@ -3,9 +3,9 @@
 A full-stack fitness tracking web application: users register their workouts, follow their physical activity and review their history and statistics on a dashboard.
 
 - **Repository:** https://github.com/mmyro/fittrack-web-dashboard
-- **Live application:** _to be added after deployment_
-- **GitHub Project board:** _link to be added_
-- **Documentation (Google Docs):** _link to be added_
+- **Live application:** not deployed online, see [Online deployment](#online-deployment). Run it locally with `docker compose up --build` (http://localhost:3000)
+- **GitHub Project board:** https://github.com/users/mmyro/projects/1
+- **Documentation (Google Docs):** https://docs.google.com/document/d/1czB4ylENoGdRPsMRZZPHJTcfAfjXxz6MIvln5vWb2u0/edit?usp=sharing
 
 ---
 
@@ -363,7 +363,9 @@ The project is managed with GitHub Projects (Kanban board) and GitHub Issues, or
 4. The work was done directly on the `main` branch.
 5. Tasks are moved to Done and the milestone progress reflects the real state.
 
-_Board screenshots: to be added in `docs/screenshots/`._
+![GitHub Project board](docs/screenshots/15-github-board.png)
+
+![Milestones](docs/screenshots/16-milestones.png)
 
 ## 11. Testing
 
@@ -404,11 +406,10 @@ cd frontend && npm test
 
 | Test | Evidence |
 |---|---|
-| Backend test run | _screenshot to be added_ |
-| Frontend test run | _screenshot to be added_ |
-| Responsive review (each page at 375, 768 and 1280 px) | _screenshots in `docs/screenshots/`_ |
-| Image fallback | _screenshot to be added_ |
-| Docker (`docker compose ps` and the running application) | _screenshot to be added_ |
+| Backend test run (33 tests) | [`12-backend-tests.png`](docs/screenshots/12-backend-tests.png) |
+| Frontend test run (30 tests) | [`13-frontend-tests.png`](docs/screenshots/13-frontend-tests.png) |
+| Responsive review | [`09-mobile.png`](docs/screenshots/09-mobile.png), [`10-tablet.png`](docs/screenshots/10-tablet.png), [`03-dashboard.png`](docs/screenshots/03-dashboard.png) (desktop) |
+| Docker (`docker compose ps`) | [`14-docker-ps.png`](docs/screenshots/14-docker-ps.png) |
 
 ## 12. Deployment & Execution
 
@@ -524,7 +525,18 @@ Real `.env` files are excluded from Git. Only the `.env.example` files are commi
 
 ### Online deployment
 
-_To be completed after the deployment: provider, URLs, environment variables used in production, limitations and how it was verified._
+The application is **not deployed on a public host**. The deployment requirement is covered by the Docker Compose setup, which starts the whole stack (MongoDB, backend and frontend) with one command on any machine with Docker:
+
+```bash
+git clone https://github.com/mmyro/fittrack-web-dashboard.git
+cd fittrack-web-dashboard
+cp .env.example .env      # then set JWT_SECRET to a long random value
+docker compose up --build
+```
+
+The application is then available at http://localhost:3000 and the API at http://localhost:5000/api. The services have health checks, and the database data is kept in the `mongo_data` volume. This was verified by running the stack from a clean state: the three containers start healthy ([`14-docker-ps.png`](docs/screenshots/14-docker-ps.png)), and registration, login, workout CRUD and the dashboard work.
+
+A public deployment (MongoDB Atlas free tier for the database and a free web host such as Render for the backend and frontend) is possible with the same images and environment variables, and is listed under future improvements.
 
 ## 13. Final Documentation
 
@@ -535,7 +547,18 @@ _To be completed after the deployment: provider, URLs, environment variables use
 
 ### Screenshots
 
-_Real screenshots of the application (login, dashboard, workouts, create and edit modal, mobile layout) to be added to `docs/screenshots/` and linked here._
+| | |
+|---|---|
+| **Login** | ![Login](docs/screenshots/01-login.png) |
+| **Register, with validation errors** | ![Register](docs/screenshots/02-register.png) |
+| **Dashboard** | ![Dashboard](docs/screenshots/03-dashboard.png) |
+| **Workouts list** | ![Workouts](docs/screenshots/04-workouts.png) |
+| **Create workout** | ![Create workout](docs/screenshots/05-create-modal.png) |
+| **Edit workout** | ![Edit workout](docs/screenshots/06-edit-modal.png) |
+| **Delete confirmation** | ![Delete confirmation](docs/screenshots/07-delete-confirm.png) |
+| **Filter by category** | ![Filter](docs/screenshots/08-filter-search.png) |
+| **Mobile (375 px)** | ![Mobile](docs/screenshots/09-mobile.png) |
+| **Tablet** | ![Tablet](docs/screenshots/10-tablet.png) |
 
 ### Known limitations
 
@@ -556,6 +579,7 @@ _Real screenshots of the application (login, dashboard, workouts, create and edi
 - End-to-end tests (for example Playwright) and a CI pipeline with GitHub Actions
 - Workout goals and personal records, and CSV export
 - A profile page
+- A public online deployment (MongoDB Atlas and a free web host)
 
 ### References
 
