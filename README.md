@@ -5,7 +5,7 @@ A full-stack fitness tracking web application: users register their workouts, fo
 - **Repository:** https://github.com/mmyro/fittrack-web-dashboard
 - **Live application:** not deployed online, see [Online deployment](#online-deployment). Run it locally with `docker compose up --build` (http://localhost:3000)
 - **GitHub Project board:** https://github.com/users/mmyro/projects/1
-- **Documentation (Google Docs):** https://docs.google.com/document/d/1qCZei8D4v3NXy-m9LHBM0zGk3oZQzrCzLhNC3Mmvf1s/edit?usp=sharing
+- **Documentation (Google Docs):** https://docs.google.com/document/d/1e6GTOoiFYICTFfqd2x1wozI-d-wYjfSU0ZpR74oeWck/edit?usp=sharing
 
 ---
 
@@ -540,7 +540,7 @@ A public deployment (MongoDB Atlas free tier for the database and a free web hos
 
 ## 13. Final Documentation
 
-- **Documentation (Google Docs):** https://docs.google.com/document/d/1qCZei8D4v3NXy-m9LHBM0zGk3oZQzrCzLhNC3Mmvf1s/edit?usp=sharing
+- **Documentation (Google Docs):** https://docs.google.com/document/d/1e6GTOoiFYICTFfqd2x1wozI-d-wYjfSU0ZpR74oeWck/edit?usp=sharing
 - **Image credits and licences:** [`docs/image-credits.md`](docs/image-credits.md)
 - **API collection:** [`docs/thunder-client/`](docs/thunder-client/)
 - **Screenshots:** [`docs/screenshots/`](docs/screenshots/)
