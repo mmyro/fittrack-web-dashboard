@@ -47,7 +47,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // The Axios interceptor fires this event when the server answers 401
   useEffect(() => {
-    const handleLogout = () => setUser(null)
+    const handleLogout = () => {
+      setUser(null)
+      setSessionError('')
+    }
     window.addEventListener('auth:logout', handleLogout)
     return () => window.removeEventListener('auth:logout', handleLogout)
   }, [])
@@ -59,9 +62,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const login = useCallback(async (email: string, password: string) => {
+    setSessionError('')
     const data = await authService.login(email, password)
     localStorage.setItem(TOKEN_KEY, data.token)
     setUser(data.user)
+    setSessionError('')
   }, [])
 
   const register = useCallback(
@@ -75,6 +80,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY)
     setUser(null)
+    setSessionError('')
   }, [])
 
   const value = useMemo(

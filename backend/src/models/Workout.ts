@@ -20,7 +20,16 @@ const workoutSchema = new Schema<IWorkout>(
     user: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     title: { type: String, required: true, trim: true, minlength: 1, maxlength: 100 },
     activityType: { type: String, required: true, enum: ACTIVITY_TYPES },
-    durationMinutes: { type: Number, required: true, min: 1, max: 1440 },
+    durationMinutes: {
+      type: Number,
+      required: true,
+      min: 1,
+      max: 1440,
+      validate: {
+        validator: Number.isInteger,
+        message: 'Duration minutes must be an integer',
+      },
+    },
     caloriesBurned: { type: Number, required: true, min: 0, max: 20000 },
     date: { type: Date, required: true },
     notes: { type: String, trim: true, maxlength: 500 },

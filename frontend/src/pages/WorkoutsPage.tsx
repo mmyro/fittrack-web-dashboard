@@ -55,7 +55,14 @@ export default function WorkoutsPage() {
     workoutService
       .list({ type, search: search || undefined, page, limit: PAGE_SIZE })
       .then((data) => {
-        if (!ignore) setResult({ key, ...data })
+        if (ignore) return
+        // The requested page no longer exists (e.g. after deleting or filtering):
+        // jump to the last real page instead of showing a misleading empty list
+        if (data.pagination.outOfRange) {
+          setPage(data.pagination.totalPages)
+          return
+        }
+        setResult({ key, ...data })
       })
       .catch((error) => {
         if (!ignore) setFailure({ key, message: getApiError(error).message })

@@ -18,6 +18,10 @@ export function validateLogin(email: string, password: string): FieldErrors {
   return errors
 }
 
+const MAX_PASSWORD_CHARS = 72
+const MAX_PASSWORD_BYTES = 72
+const utf8Encoder = new TextEncoder()
+
 export function validateRegister(
   name: string,
   email: string,
@@ -34,6 +38,10 @@ export function validateRegister(
   }
   if (password.length < 8) {
     errors.password = 'Password must have at least 8 characters'
+  } else if (password.length > MAX_PASSWORD_CHARS) {
+    errors.password = 'Password must have at most 72 characters'
+  } else if (utf8Encoder.encode(password).length > MAX_PASSWORD_BYTES) {
+    errors.password = 'Password must not exceed 72 bytes'
   }
   if (confirmPassword !== password) {
     errors.confirmPassword = 'Passwords do not match'

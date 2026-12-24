@@ -38,6 +38,33 @@ describe('POST /api/auth/register', () => {
     expect(res.status).toBe(400);
   });
 
+  it('accepts a password of exactly 72 bytes', async () => {
+  const res = await request(app)
+    .post('/api/auth/register')
+    .send({ ...newUser, password: 'a'.repeat(72) });
+
+  expect(res.status).toBe(201);
+});
+
+it('rejects a password longer than 72 bytes', async () => {
+  const res = await request(app)
+    .post('/api/auth/register')
+    .send({ ...newUser, password: 'a'.repeat(73) });
+
+  expect(res.status).toBe(400);
+  const fields = res.body.errors.map((e: { field: string }) => e.field);
+  expect(fields).toContain('password');
+});
+
+it('counts bytes, not characters (emojis take 4 bytes each)', async () => {
+  // 19 emojis = 19 characters but 76 bytes
+  const res = await request(app)
+    .post('/api/auth/register')
+    .send({ ...newUser, password: '😀'.repeat(19) });
+
+  expect(res.status).toBe(400);
+});
+
   it('rejects malformed JSON with 400', async () => {
     const res = await request(app)
       .post('/api/auth/register')

@@ -42,13 +42,17 @@ export const getWorkouts = asyncHandler(async (req, res) => {
     Workout.countDocuments(filter),
   ]);
 
+  const totalPages = Math.ceil(total / limit);
+  const outOfRange = total > 0 && page > totalPages;
+
   res.status(200).json({
     workouts,
     pagination: {
       page,
       limit,
       total,
-      totalPages: Math.ceil(total / limit),
+      totalPages,
+      outOfRange,
     },
   });
 });

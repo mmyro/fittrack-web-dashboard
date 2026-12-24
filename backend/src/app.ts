@@ -5,6 +5,7 @@ import { env } from './config/env';
 import authRoutes from './routes/auth.routes';
 import { errorHandler, notFound } from './middleware/error.middleware';
 import workoutRoutes from './routes/workout.routes';
+import mongoose from 'mongoose';
 
 const app = express();
 
@@ -13,8 +14,12 @@ app.use(cors({ origin: env.clientUrl }));
 app.use(express.json());
 
 app.get('/api/health', (_req, res) => {
-  res.status(200).json({
-    status: 'ok',
+  const dbConnected = mongoose.connection.readyState === 1;
+  const statusCode = dbConnected ? 200 : 503;
+
+  res.status(statusCode).json({
+    status: dbConnected ? 'ok' : 'degraded',
+    db: dbConnected ? 'connected' : 'disconnected',
     timestamp: new Date().toISOString(),
   });
 });

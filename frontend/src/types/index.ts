@@ -34,6 +34,7 @@ export interface Pagination {
   limit: number
   total: number
   totalPages: number
+  outOfRange: boolean   // novo
 }
 
 export interface WorkoutStats {

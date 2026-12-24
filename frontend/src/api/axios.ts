@@ -1,10 +1,15 @@
 import axios from 'axios'
 
 export const TOKEN_KEY = 'fittrack_token'
+const REQUEST_TIMEOUT_MS = 10_000
 
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api',
+  timeout: REQUEST_TIMEOUT_MS,
   headers: { 'Content-Type': 'application/json' },
+  // Note: For HttpOnly + Secure + SameSite cookies with CSRF protection,
+  // set withCredentials: true here, attach the CSRF header (e.g. X-CSRF-Token),
+  // and update the backend auth routes/middleware to use cookies instead of Bearer tokens.
 })
 
 // Attach the JWT to every request

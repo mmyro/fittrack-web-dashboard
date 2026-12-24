@@ -176,6 +176,22 @@ describe('workouts: search, filter and pagination', () => {
     const page2 = await request(app).get('/api/workouts?limit=2&page=2').set(authHeader(token));
     expect(page2.body.workouts).toHaveLength(1);
   });
+  it('flags a page beyond the last one as outOfRange', async () => {
+  const token = await createUserAndLogin();
+  await seed(token);
+
+  const res = await request(app).get('/api/workouts?limit=2&page=99').set(authHeader(token));
+  expect(res.status).toBe(200);
+  expect(res.body.workouts).toEqual([]);
+  expect(res.body.pagination).toMatchObject({ total: 3, totalPages: 2, outOfRange: true });
+});
+
+it('does not flag outOfRange for an empty list', async () => {
+  const token = await createUserAndLogin();
+
+  const res = await request(app).get('/api/workouts').set(authHeader(token));
+  expect(res.body.pagination.outOfRange).toBe(false);
+});
 
   it('treats regex characters as plain text', async () => {
     const token = await createUserAndLogin();
